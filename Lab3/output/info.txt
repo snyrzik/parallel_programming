@@ -1,0 +1,5 @@
+Matrix size: 2000x2000
+Multiplications: 8000000000
+Additions: 8000000000
+Requested threads: 8
+Time: 13.165 seconds
