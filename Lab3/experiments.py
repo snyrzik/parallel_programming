@@ -1,4 +1,3 @@
-
 import subprocess
 import csv
 import os
@@ -16,26 +15,32 @@ def read_time():
 
 def main():
     sizes = [200, 400, 800, 1200, 1600, 2000]
-    threads = [1, 2, 4, 8]
+    processes = [1, 2, 4, 8]
 
     os.makedirs("output", exist_ok=True)
 
     with open("output/results.csv", "w", newline="") as file:
         writer = csv.writer(file)
 
-        writer.writerow(["Size", "Threads", "Time", "Speedup", "Efficiency"])
+        writer.writerow([
+            "Size", "Processes", "Time", "Speedup", "Efficiency"
+        ])
 
         for N in sizes:
-            subprocess.run(["py", "generate.py", str(N)], check=True)
+            subprocess.run(["python3", "generate.py", str(N)], check=True)
 
             T1 = 0
 
-            for p in threads:
+            for p in processes:
                 times = []
 
                 for i in range(3):
-                    subprocess.run([".\\program.exe", str(p)], check=True)
-                    subprocess.run(["py", "verify.py"], check=True)
+                    subprocess.run(
+                        ["mpirun", "-r", "ssh", "-np", str(p), "./program"],
+                        check=True
+                    )
+
+                    subprocess.run(["python3", "verify.py"], check=True)
 
                     times.append(read_time())
 
