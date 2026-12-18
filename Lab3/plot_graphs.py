@@ -1,4 +1,3 @@
-
 import csv
 import matplotlib.pyplot as plt
 
@@ -7,7 +6,7 @@ def main():
     with open("output/results.csv", "r") as file:
         data = list(csv.DictReader(file))
 
-    threads = [1, 2, 4, 8]
+    processes = [1, 2, 4, 8]
 
     columns = ["Time", "Speedup", "Efficiency"]
     filenames = ["time_vs_size", "speedup", "efficiency"]
@@ -15,16 +14,17 @@ def main():
     for i in range(len(columns)):
         plt.figure()
 
-        for p in threads:
+        for p in processes:
             sizes = []
             values = []
 
             for row in data:
-                if int(row["Threads"]) == p:
+                if int(row["Processes"]) == p:
                     sizes.append(int(row["Size"]))
                     values.append(float(row[columns[i]]))
 
-            plt.plot(sizes, values, marker="o", label=str(p) + " threads")
+            plt.plot(sizes, values, marker="o",
+                     label=str(p) + " processes")
 
         plt.xlabel("Matrix size")
         plt.ylabel(columns[i])
