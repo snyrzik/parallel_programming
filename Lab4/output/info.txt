@@ -1,0 +1,7 @@
+Matrix size: 2000x2000
+Multiplications: 8000000000
+Additions: 8000000000
+Algorithm: tiled
+Block size: 32x32
+Time: 0.0841578598022 seconds
+GFLOPS: 190.118903185
