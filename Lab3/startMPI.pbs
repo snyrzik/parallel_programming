@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#SBATCH --job-name=Lab3_MPI
+#SBATCH --time=2:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=8
+#SBATCH --partition=batch
+
+set -e
+
+module load intel/mpi4
+
+mkdir -p output
+
+mpic++ main.cpp -std=c++11 -O2 -o program
+
+python3 experiments.py

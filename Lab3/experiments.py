@@ -3,7 +3,6 @@ import csv
 import os
 from statistics import median
 
-
 def read_time():
     with open("output/info.txt", "r") as file:
         for line in file:
